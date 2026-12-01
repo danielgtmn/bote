@@ -1,0 +1,33 @@
+name: Bug report
+description: Something does not work as described
+labels: ["type: bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead. Never paste credentials, keys, addresses or message contents you want to keep private.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Ideally a short Go test.
+      render: go
+  - type: input
+    id: version
+    attributes:
+      label: bote version
+      description: From your go.mod.
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: channel
+    attributes:
+      label: Channel and outbox
+      description: Which channel (mail with which server or provider, capture, your own), and whether the outbox is used (with which ablage store).
+      placeholder: mail with Postfix, outbox on Postgres
+    validations:
+      required: true
