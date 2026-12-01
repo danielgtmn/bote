@@ -4,7 +4,7 @@ title: "bote"
 description: "Message gateway for Go apps: one Sender interface for channels, a gateway and an outbox in the app's database, with sealed credentials."
 resource: https://github.com/danielgtmn/bote
 tags: [overview, messaging, go]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T01:30:00Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T02:45:00Z }
 stale_after: 2027-03-01
 sources:
   - id: readme-md
@@ -16,6 +16,9 @@ sources:
   - id: c-dfb3de0
     resource: https://github.com/danielgtmn/bote/commit/dfb3de0
     title: "feat: message gateway with mail channel, outbox and sealed credentials"
+  - id: release-v0-1-0
+    resource: https://github.com/danielgtmn/bote/releases/tag/v0.1.0
+    title: "Release v0.1.0"
 ---
 
 # Overview
@@ -40,7 +43,8 @@ like both.
 |---|---|
 | Module | `github.com/danielgtmn/bote` (Go 1.26) |
 | License | Apache-2.0 |
-| Status | first version (PR #1, commit `dfb3de0`), no release yet |
+| Status | early, API may change; first version merged in PR #1 |
+| Latest release | v0.1.0 (tag on merge commit `f9a300b`)[^release-v0-1-0] |
 | Channels | `mail` (SMTP via go-mail), `capture` (memory, tests) |
 | Stores for the outbox | SQLite, Postgres, memory (via ablage) |
 
@@ -64,3 +68,4 @@ like both.
 
 [^readme-md]: README
 [^agents-md]: AGENTS.md
+[^release-v0-1-0]: Release v0.1.0
