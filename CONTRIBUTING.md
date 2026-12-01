@@ -21,7 +21,7 @@ make lint
 
 1. Fork, then branch from `main`.
 2. Read [AGENTS.md](AGENTS.md): the rules that are easy to break (errors say whether to try again, invalid messages fail before any I/O, no credentials in errors, the outbox table only grows, dependencies point inward).
-3. Add tests with the change, and update the documentation in `wiki/` (and the README and package docs, where they cover the same thing) in the same pull request.
+3. Add tests with the change, and update the documentation in `wiki/` (and the README and package docs, where they cover the same thing) and the knowledge bundle in `.okf/` in the same pull request.
 4. Run `make test` and `make lint`, and `make test-services` for changes to the outbox or a channel.
 
 ## Pull requests

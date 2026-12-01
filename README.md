@@ -79,6 +79,7 @@ examples is on [pkg.go.dev](https://pkg.go.dev/github.com/danielgtmn/bote).
 make test            # vet and tests with the race detector
 make test-services   # the same with Postgres and Mailpit running (Docker)
 make lint            # shellcheck, script tests, actionlint
+make okf             # check the knowledge bundle in .okf/ (needs uv)
 ```
 
 See [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).

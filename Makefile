@@ -1,4 +1,4 @@
-.PHONY: test test-services lint
+.PHONY: test test-services lint okf
 
 # go vet and the tests with the race detector (memory and SQLite; the
 # Postgres and Mailpit tests skip unless the servers run, see test-services).
@@ -14,3 +14,7 @@ test-services:
 
 lint:
 	shellcheck scripts/*.sh && scripts/commit-type_test.sh && go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+# The knowledge bundle in .okf/ (Open Knowledge Format), see AGENTS.md.
+okf:
+	uv run .claude/skills/okf-validate/scripts/okf_validate.py .okf --strict

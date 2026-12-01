@@ -41,6 +41,8 @@ internal/smtptest/     a small SMTP server for tests (STARTTLS, AUTH, chosen rep
 internal/testdb/       memory, SQLite and Postgres stores for tests (the only driver imports)
 examples/basic/        outbox + mail channel on SQLite, try it against Mailpit
 wiki/                  documentation (synced to the GitHub wiki)
+.okf/                  knowledge bundle for maintainers and agents: parts, decisions, processes
+.claude/skills/        skills shipped with the repo: okf (the bundle), okf-validate
 scripts/               commit-type.sh (Conventional Commits check) and its test,
                        test-services.sh (Postgres and Mailpit for the tests)
 ```
@@ -90,11 +92,35 @@ messages), templates, see wiki/Roadmap.md.
 make test            # go vet + go test -race (memory and SQLite; Postgres and Mailpit tests skip)
 make test-services   # the same with Postgres and Mailpit in Docker (what CI runs)
 make lint            # shellcheck, script tests, actionlint
+make okf             # check the knowledge bundle in .okf/ (needs uv)
 go run ./examples/basic you@example.com   # see the comment at the top of the file
 ```
 
 `BOTE_TEST_POSTGRES` (a DSN) and `BOTE_TEST_MAILPIT` (`host:port,http://…`)
 switch on the service tests; `scripts/test-services.sh start` prints both.
+
+## Knowledge bundle (`.okf/`)
+
+`.okf/` holds what the code does not say: why things are built this way
+(`decisions/`), how the parts fit (`components/`, `concepts/`), how work is
+done (`processes/`) and what comes next (`initiatives/`). It uses the Open
+Knowledge Format: one markdown file per concept with YAML frontmatter
+(`type` required, `sources` pointing at the commits and files a claim comes
+from).
+
+- **Before a task**, read `.okf/index.md` and follow the links that matter.
+  A past `stale_after`, `status: draft` or no `verified` entry means: check
+  against the code before relying on it.
+- **When a change affects a concept** (a decision, a component, a process),
+  update that file in the same PR: body, `generated: { by, at }`, `sources`,
+  links, and a dated entry in `.okf/log.md`. New decisions get a new file in
+  `decisions/`.
+- **The repository is public:** only what can be backed by public commits,
+  pull requests, issues or files goes in. No private notes, no internal
+  tooling or memory references.
+- **Skills:** `.claude/skills/okf` (write, update, read) and
+  `.claude/skills/okf-validate`; other agents can follow their `SKILL.md`.
+  Run `make okf` before committing bundle changes; it must report no issues.
 
 ## Done means tested
 
